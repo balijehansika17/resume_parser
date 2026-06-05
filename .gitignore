@@ -1,0 +1,18 @@
+# Environment
+.env
+
+# Uploads
+uploads/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Excel output
+resume_data.xlsx
+parsed_resumes.xlsx
+
+# IDE
+.vscode/
+.idea/

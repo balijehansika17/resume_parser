@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.env
+uploads/
+split_pages/
+split_resumes/
+*.xlsx
+.git
+.gitignore

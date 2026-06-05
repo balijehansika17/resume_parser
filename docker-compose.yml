@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "18510:18510"
+    environment:
+      - MONGO_URI=${MONGO_URI}
+      - MONGO_DB=${MONGO_DB}
+      - MONGO_COLLECTION=${MONGO_COLLECTION}
+      - MLABS_API_KEY=${MLABS_API_KEY}
+      - MLABS_BASE_URL=${MLABS_BASE_URL}
+      - MLABS_MODEL=${MLABS_MODEL}
+    volumes:
+      - ./uploads:/app/uploads
+      - ./resume_data.xlsx:/app/resume_data.xlsx
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    ports:
+      - "18501:18501"
+    environment:
+      - API_URL=http://api:18510
+    depends_on:
+      - api
